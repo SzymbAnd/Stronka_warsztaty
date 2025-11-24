@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>przedszkole</title>
+    <style>
+    :root {
+        --sun-yellow: #f8c14a;
+        --sun-orange: #f18a2b;
+        --sun-dark: #304054;
+        --sun-light: #fff7e6;
+        --accent-green: #65b38b;
+        --accent-blue: #6cb7e6;
+        --font-main: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .mind-page {
+        font-family: var(--font-main);
+        color: var(--sun-dark);
+        background: var(--sun-light);
+    }
+
+    .mind-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+
+    .mind-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        gap: 40px;
+        align-items: center;
+        padding: 60px 20px 40px;
+    }
+
+    .mind-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #ffffff;
+        border-radius: 999px;
+        padding: 6px 14px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--accent-green);
+        margin-bottom: 16px;
+    }
+
+    .mind-badge span {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--accent-green);
+    }
+
+    .mind-hero h1 {
+        font-size: 38px;
+        line-height: 1.2;
+        margin: 0 0 18px;
+        color: var(--sun-dark);
+    }
+
+    .mind-hero h1 strong {
+        color: var(--sun-orange);
+    }
+
+    .mind-hero-lead {
+        font-size: 18px;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    .mind-hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 24px;
+        font-size: 14px;
+    }
+
+    .mind-hero-meta-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(255,255,255,0.9);
+    }
+
+    .mind-hero-meta-item strong {
+        font-weight: 600;
+    }
+
+    .mind-hero-cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+    }
+
+    .btn-main {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 32px;
+        border-radius: 999px;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 15px;
+        background: linear-gradient(135deg, var(--sun-orange), var(--sun-yellow));
+        color: #fff;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-main:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 14px 30px rgba(0,0,0,0.16);
+        filter: brightness(1.02);
+    }
+
+    .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 20px;
+        border-radius: 999px;
+        border: 1px solid rgba(48,64,84,0.18);
+        background: rgba(255,255,255,0.7);
+        color: var(--sun-dark);
+        text-decoration: none;
+        font-size: 14px;
+        gap: 6px;
+    }
+
+    .mind-hero-note {
+        font-size: 13px;
+        color: rgba(48,64,84,0.8);
+        margin-top: 10px;
+    }
+
+    .mind-hero-visual {
+        position: relative;
+        min-height: 260px;
+    }
+
+    .mind-sun {
+        position: absolute;
+        top: 0;
+        right: 10%;
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 20%, #fff9d9, var(--sun-yellow));
+        box-shadow: 0 0 60px rgba(248,193,74,0.65);
+    }
+
+    .mind-sun::after {
+        content: "";
+        position: absolute;
+        inset: 12px;
+        border-radius: 50%;
+        border: 2px dashed rgba(255,255,255,0.7);
+    }
+
+    .mind-card {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        margin: 0 auto;
+        width: 90%;
+        max-width: 320px;
+        background: #ffffff;
+        border-radius: 22px;
+        padding: 18px 18px 16px;
+        box-shadow: 0 16px 35px rgba(0,0,0,0.16);
+    }
+
+    .mind-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        font-size: 13px;
+        color: rgba(48,64,84,0.9);
+    }
+
+    .mind-card-tag {
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(101,179,139,0.09);
+        color: var(--accent-green);
+        font-weight: 600;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+    }
+
+    .mind-card-title {
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .mind-card-list {
+        list-style: none;
+        margin: 0 0 10px;
+        padding: 0;
+        font-size: 13px;
+    }
+
+    .mind-card-list li {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 4px;
+    }
+
+    .mind-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent-blue);
+    }
+
+    .mind-card-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-top: 6px;
+    }
+
+    .mind-card-price {
+        font-size: 14px;
+    }
+
+    .mind-card-price strong {
+        font-size: 18px;
+        color: var(--sun-orange);
+    }
+
+    .mind-card-note {
+        font-size: 11px;
+        color: rgba(48,64,84,0.7);
+    }
+
+    /* Sekcja: korzyści */
+
+    .mind-section {
+        padding: 40px 20px;
+    }
+
+    .mind-section-header {
+        text-align: center;
+        max-width: 720px;
+        margin: 0 auto 28px;
+    }
+
+    .mind-section-kids {
+        background: linear-gradient(180deg, rgba(255,247,230,0.9), #ffffff);
+    }
+
+    .mind-label {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(108,183,230,0.12);
+        color: var(--accent-blue);
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 8px;
+    }
+
+    .mind-section-header h2 {
+        font-size: 26px;
+        margin: 0 0 10px;
+        color: var(--sun-dark);
+    }
+
+    .mind-section-header p {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .mind-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        max-width: 960px;
+        margin: 0 auto;
+    }
+
+    .mind-box {
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 14px 16px 16px;
+        box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+        font-size: 14px;
+    }
+
+    .mind-box h3 {
+        font-size: 16px;
+        margin: 0 0 6px;
+        color: var(--sun-dark);
+    }
+
+    .mind-pill {
+        display: inline-block;
+        font-size: 11px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: rgba(248,193,74,0.16);
+        color: var(--sun-orange);
+        margin-bottom: 6px;
+    }
+
+    /* Sekcja: program i pakiety */
+
+    .mind-section-program {
+        background: #ffffff;
+        border-top: 1px solid rgba(0,0,0,0.03);
+        border-bottom: 1px solid rgba(0,0,0,0.03);
+    }
+
+    .mind-two-col {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2.2fr);
+        gap: 28px;
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    .mind-list {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 14px;
+    }
+
+    .mind-list li {
+        margin-bottom: 6px;
+    }
+
+    .mind-packages {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .mind-package {
+        border-radius: 18px;
+        padding: 14px 16px 14px;
+        border: 1px solid rgba(48,64,84,0.08);
+        background: #fefefe;
+    }
+
+    .mind-package.hot {
+        border-color: rgba(241,138,43,0.5);
+        box-shadow: 0 10px 24px rgba(241,138,43,0.14);
+    }
+
+    .mind-package-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 6px;
+    }
+
+    .mind-package-title {
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .mind-package-tag {
+        font-size: 11px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: rgba(241,138,43,0.12);
+        color: var(--sun-orange);
+    }
+
+    .mind-package-price {
+        font-size: 14px;
+    }
+
+    .mind-package-price strong {
+        font-size: 18px;
+        color: var(--sun-dark);
+    }
+
+    .mind-package-meta {
+        font-size: 12px;
+        color: rgba(48,64,84,0.8);
+        margin-top: 4px;
+    }
+
+    .mind-package ul {
+        margin: 6px 0 0;
+        padding-left: 18px;
+        font-size: 13px;
+    }
+
+    /* Sekcja: opinie */
+
+    .mind-section-testimonials {
+        background: linear-gradient(135deg, rgba(101,179,139,0.08), rgba(108,183,230,0.09));
+    }
+
+    .mind-testis {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        max-width: 960px;
+        margin: 0 auto;
+    }
+
+    .mind-testi {
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 14px 16px 14px;
+        box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+        font-size: 13px;
+    }
+
+    .mind-testi-author {
+        margin-top: 8px;
+        font-weight: 600;
+        font-size: 12px;
+        color: var(--sun-dark);
+    }
+
+    .mind-testi-role {
+        font-size: 11px;
+        color: rgba(48,64,84,0.7);
+    }
+
+    /* Sekcja: FAQ + kontakt */
+
+    .mind-section-faq {
+        background: #ffffff;
+    }
+
+    .mind-faq-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        gap: 24px;
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    .mind-faq-item {
+        margin-bottom: 10px;
+        padding-bottom: 8px;
+        border-bottom: 1px dashed rgba(48,64,84,0.18);
+    }
+
+    .mind-faq-item h3 {
+        font-size: 15px;
+        margin: 0 0 4px;
+    }
+
+    .mind-faq-item p {
+        font-size: 13px;
+        margin: 0;
+    }
+
+    .mind-contact-box {
+        background: #fffaf0;
+        border-radius: 18px;
+        padding: 18px 18px 16px;
+        border: 1px solid rgba(248,193,74,0.4);
+        font-size: 14px;
+    }
+
+    .mind-contact-box strong {
+        font-size: 16px;
+    }
+
+    .mind-contact-row {
+        margin-top: 8px;
+        font-size: 13px;
+    }
+
+    .mind-contact-row span {
+        display: block;
+    }
+
+    .mind-contact-form-placeholder {
+        margin-top: 10px;
+        font-size: 13px;
+        color: rgba(48,64,84,0.8);
+        font-style: italic;
+    }
+
+    @media (max-width: 900px) {
+        .mind-hero {
+            grid-template-columns: minmax(0, 1fr);
+            padding-top: 36px;
+        }
+        .mind-hero-visual {
+            order: -1;
+            min-height: 220px;
+        }
+        .mind-grid-3,
+        .mind-testis {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .mind-two-col,
+        .mind-faq-grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    @media (max-width: 640px) {
+        .mind-hero h1 {
+            font-size: 30px;
+        }
+        .mind-grid-3,
+        .mind-testis {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .mind-card {
+            width: 100%;
+        }
+    }
+</style>
+  </head>
+  <body style="width: 324px;">
+    <main class="mind-page">
+      <div class="mind-container mind-hero">
+        <div>
+          <div class="mind-badge"> <span></span> Mindfulness dla przedszkoli </div>
+          <h1>Spokojniejsze dzieci, <strong>mniej stresu</strong> w grupie.</h1>
+          <p class="mind-hero-lead"> Prowadzimy praktyczne warsztaty uważności
+            dla przedszkoli w Łodzi i okolicach – oparte na ruchu, oddechu i
+            zabawie, dopasowane do wieku dzieci oraz możliwości kadry. </p>
+          <div class="mind-hero-meta">
+            <div class="mind-hero-meta-item"> <strong>3–6 lat</strong> ·
+              dopasowane scenariusze </div>
+            <div class="mind-hero-meta-item"> <strong>45–60 min</strong> ·
+              jeden blok zajęć </div>
+            <div class="mind-hero-meta-item"> do <strong>25 dzieci</strong> w
+              grupie </div>
+          </div>
+          <div class="mind-hero-cta"> <a href="#kontakt" class="btn-main">
+              Zapytaj o termin </a> <a href="#pakiety" class="btn-ghost">
+              Zobacz pakiety i ceny </a> </div>
+          <div class="mind-hero-note"> Program przygotowany przez praktyka
+            mindfulness i terapeutę ajurwedyjskiego. </div>
+        </div>
+        <div class="mind-hero-visual">
+          <div class="mind-sun"></div>
+          <div class="mind-card">
+            <div class="mind-card-header">
+              <div>Przykładowy blok zajęć</div>
+              <div class="mind-card-tag">dla maluchów</div>
+            </div>
+            <div class="mind-card-title">„Oddech misia” – 45 minut</div>
+            <ul class="mind-card-list">
+              <li><span class="mind-dot"></span>ćwiczenia oddechowe z maskotką</li>
+              <li><span class="mind-dot"></span>proste skanowanie ciała w
+                zabawie</li>
+              <li><span class="mind-dot"></span>wyciszająca „podróż wyobraźni”</li>
+            </ul>
+            <div class="mind-card-meta">
+              <div class="mind-card-price"> od <strong>260 zł</strong> / grupa
+              </div>
+              <div class="mind-card-note"> do 25 dzieci<br>
+                łącznie z nauczycielem </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Sekcja: korzyści dla dzieci i nauczycieli -->
+      <section class="mind-section mind-section-kids">
+        <div class="mind-section-header">
+          <div class="mind-label">Dlaczego mindfulness w przedszkolu?</div>
+          <h2>Proste narzędzia na codzienne emocje – dla dzieci i kadry.</h2>
+          <p> Uważność w wersji przedszkolnej to kilka prostych ćwiczeń, do
+            których wychowawca może wracać w chwilach pobudzenia, konfliktu czy
+            zmiany aktywności. </p>
+        </div>
+        <div class="mind-grid-3">
+          <div class="mind-box">
+            <div class="mind-pill">Dla dzieci</div>
+            <h3>Regulacja emocji</h3>
+            <p> Dzieci poznają proste sposoby na „stop, oddycham” i oswajanie
+              silnych emocji w bezpiecznej, zabawowej formie. </p>
+          </div>
+          <div class="mind-box">
+            <div class="mind-pill">Dla grupy</div>
+            <h3>Mniej chaosu</h3>
+            <p> Krótkie rytuały uważności pomagają płynniej przechodzić między
+              aktywnościami i skracają czas wyciszania. </p>
+          </div>
+          <div class="mind-box">
+            <div class="mind-pill">Dla kadry</div>
+            <h3>Wsparcie nauczycieli</h3>
+            <p> Nauczyciele dostają gotowe scenariusze mini‑przerw uważności,
+              które można stosować bez dodatkowych materiałów. </p>
+          </div>
+        </div>
+      </section>
+      <!-- Sekcja: program + pakiety -->
+      <section id="pakiety" class="mind-section mind-section-program">
+        <div class="mind-section-header">
+          <div class="mind-label">Program warsztatów</div>
+          <h2>Moduły dopasowane do wieku, jasno opisane pakiety dla przedszkola.</h2>
+        </div>
+        <div class="mind-two-col">
+          <div>
+            <h3>Jak wygląda jedno spotkanie?</h3>
+            <ul class="mind-list">
+              <li>krótka rozgrzewka ruchowa „wytrząsamy stres z ciała”,</li>
+              <li>proste ćwiczenia oddechowe w formie zabawy,</li>
+              <li>jedna „gra uważności” (np. słuchanie dźwięków, zabawa w
+                detektywa zapachów),</li>
+              <li>chwila relaksu – „podróż wyobraźni” lub bajka terapeutyczna,</li>
+              <li>mini podsumowanie w kręgu („jak się teraz czuję?”).</li>
+            </ul>
+            <h3>Zakres wiekowy</h3>
+            <ul class="mind-list">
+              <li>grupy 3–4‑latków – więcej ruchu i zabawy sensorycznej,</li>
+              <li>grupy 5–6‑latków – więcej elementów nazywania emocji i uważnej
+                komunikacji.</li>
+            </ul>
+          </div>
+          <div class="mind-packages">
+            <div class="mind-package">
+              <div class="mind-package-header">
+                <div class="mind-package-title">Pakiet „Start” – pojedyncze
+                  zajęcia</div>
+              </div>
+              <div class="mind-package-price"> od <strong>260 zł</strong> /
+                grupa </div>
+              <div class="mind-package-meta"> 1 blok 45–60 min · do 25 dzieci ·
+                Łódź i okolice </div>
+              <ul>
+                <li>idealny na dzień tematyczny,</li>
+                <li>możliwość dostosowania scenariusza do bieżących potrzeb
+                  grupy.</li>
+              </ul>
+            </div>
+            <div class="mind-package hot">
+              <div class="mind-package-header">
+                <div class="mind-package-title">Pakiet „Cykl 4 spotkań”</div>
+                <div class="mind-package-tag">Najczęściej wybierany</div>
+              </div>
+              <div class="mind-package-price"> od <strong>880 zł</strong> /
+                grupa </div>
+              <div class="mind-package-meta"> 4 spotkania po 45–60 min ·
+                materiały dla nauczycieli </div>
+              <ul>
+                <li>stopniowe wprowadzanie rytuałów uważności,</li>
+                <li>karty z prostymi ćwiczeniami dla kadry,</li>
+                <li>możliwość rozłożenia cyklu w czasie (np. raz w tygodniu).</li>
+              </ul>
+            </div>
+            <div class="mind-package">
+              <div class="mind-package-header">
+                <div class="mind-package-title">Pakiet „Dzień Uważności w
+                  Przedszkolu”</div>
+              </div>
+              <div class="mind-package-price"> wycena indywidualna </div>
+              <div class="mind-package-meta"> kilka grup tego samego dnia ·
+                scenariusz szyty na miarę </div>
+              <ul>
+                <li>możliwość objęcia wszystkich grup przedszkolnych,</li>
+                <li>krótki wstęp dla kadry o wykorzystaniu ćwiczeń na co dzień.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Sekcja: opinie -->
+      <section class="mind-section mind-section-testimonials">
+        <div class="mind-section-header">
+          <div class="mind-label">Opinie</div>
+          <h2>Co mówią nauczyciele i dyrekcja?</h2>
+        </div>
+        <div class="mind-testis">
+          <div class="mind-testi"> Zajęcia były prowadzone w spokojny, a
+            jednocześnie bardzo angażujący sposób. Dzieci same prosiły o
+            „ćwiczenie z misiem” następnego dnia.
+            <div class="mind-testi-author">Anna K.</div>
+            <div class="mind-testi-role">wychowawczyni grupy 5‑latków</div>
+          </div>
+          <div class="mind-testi"> Podobało nam się to, że dostaliśmy konkretne,
+            krótkie ćwiczenia, które realnie da się wpleść w codzienny plan dnia
+            w przedszkolu.
+            <div class="mind-testi-author">Magdalena P.</div>
+            <div class="mind-testi-role">dyrektorka przedszkola niepublicznego</div>
+          </div>
+          <div class="mind-testi"> Zauważyliśmy, że po cyklu spotkań dzieci
+            łatwiej wracają do spokoju po konflikcie. Nawet mali „rozrabiacy”
+            chętnie biorą udział w zabawach oddechowych.
+            <div class="mind-testi-author">Zespół nauczycieli</div>
+            <div class="mind-testi-role">łódzkie przedszkole samorządowe</div>
+          </div>
+        </div>
+      </section>
+      <!-- Sekcja: FAQ + kontakt -->
+      <section id="kontakt" class="mind-section mind-section-faq">
+        <div class="mind-section-header">
+          <div class="mind-label">Organizacja i kontakt</div>
+          <h2>Najczęstsze pytania i możliwość umówienia terminu.</h2>
+        </div>
+        <div class="mind-faq-grid">
+          <div>
+            <div class="mind-faq-item">
+              <h3>Na jakim terenie realizujecie warsztaty?</h3>
+              <p> Standardowo pracujemy w Łodzi i najbliższych okolicach. Przy
+                większych pakietach możliwy jest dojazd dalej – ustalamy to
+                indywidualnie. </p>
+            </div>
+            <div class="mind-faq-item">
+              <h3>Czy potrzebujemy specjalnej sali lub sprzętu?</h3>
+              <p> Wystarczy standardowa sala przedszkolna z miejscem na swobodne
+                usiądnięcie w kręgu. Nie korzystamy z głośnej muzyki ani
+                skomplikowanych rekwizytów. </p>
+            </div>
+            <div class="mind-faq-item">
+              <h3>Czy wystawiacie faktury dla placówki?</h3>
+              <p> Tak, wystawiamy faktury dla placówek publicznych i
+                niepublicznych. Szczegóły rozliczeń ustalamy przed pierwszym
+                spotkaniem. </p>
+            </div>
+          </div>
+          <div>
+            <div class="mind-contact-box"> <strong>Porozmawiajmy o potrzebach
+                Waszego przedszkola</strong>
+              <div class="mind-contact-row"> <span>e‑mail: <a href="mailto:kontakt@1000slonc.pl">kontakt@1000slonc.pl</a></span>
+                <span>telefon: <a href="tel:+48500000000">+48 500 000 000</a></span>
+              </div>
+              <div class="mind-contact-row"> <span>Podaj liczbę grup, wiek
+                  dzieci oraz preferowane dni tygodnia –</span> <span>odezwiemy
+                  się z propozycją terminu i wyceną.</span> </div>
+              <div class="mind-contact-form-placeholder"> Tutaj możesz wstawić
+                shortcode formularza kontaktowego (np. z Contact Form 7 lub
+                Gravity Forms). </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!--?php
+get_footer();-->
+  </body>
+</html>
